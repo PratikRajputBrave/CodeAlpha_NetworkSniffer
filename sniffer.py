@@ -18,7 +18,8 @@ def packet_callback(packet):
             print("The ICMP Protocol has been detected.")
 
 def start_sniffing():
-    print("Starting packet capture... Press Ctrl+C to stop.")
+    print("Starting packet capture (up to 100 IPv4 packets)... Press Ctrl+C to stop.")
     sniff(prn=packet_callback, store=0, filter="ip", count=100)  # Indent this line to be part of the function
 
-start_sniffing()
+if __name__ == '__main__':
+    start_sniffing()
